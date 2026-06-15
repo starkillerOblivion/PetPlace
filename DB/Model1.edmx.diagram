@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="307b091b56164a65a99e7068cb2b4514" Name="Diagram1">
+        <EntityTypeShape EntityType="PetPlaceMarketModel.Addresses" Width="1.5" PointX="3" PointY="8.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="PetPlaceMarketModel.Cart" Width="1.5" PointX="3" PointY="12.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="PetPlaceMarketModel.Categories" Width="1.5" PointX="3" PointY="29.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="PetPlaceMarketModel.Favorites" Width="1.5" PointX="6" PointY="14.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="PetPlaceMarketModel.Notifications" Width="1.5" PointX="3" PointY="18.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="PetPlaceMarketModel.OrderItems" Width="1.5" PointX="7.5" PointY="19.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="PetPlaceMarketModel.OrderItemStatusLog" Width="1.5" PointX="9.75" PointY="20.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="PetPlaceMarketModel.Orders" Width="1.5" PointX="5.25" PointY="10.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="PetPlaceMarketModel.ProductImages" Width="1.5" PointX="7.5" PointY="25.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="PetPlaceMarketModel.Products" Width="1.5" PointX="5.25" PointY="24.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="PetPlaceMarketModel.QuestionAnswers" Width="1.5" PointX="8.25" PointY="16.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="PetPlaceMarketModel.Questions" Width="1.5" PointX="6" PointY="7.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="PetPlaceMarketModel.ReviewAnswers" Width="1.5" PointX="13" PointY="21" IsExpanded="true" />
+        <EntityTypeShape EntityType="PetPlaceMarketModel.Reviews" Width="1.5" PointX="10.75" PointY="16.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="PetPlaceMarketModel.Sellers" Width="1.5" PointX="3" PointY="24.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="PetPlaceMarketModel.sysdiagrams" Width="1.5" PointX="0.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="PetPlaceMarketModel.Users" Width="1.5" PointX="0.75" PointY="11.625" IsExpanded="true" />
+        <AssociationConnector Association="PetPlaceMarketModel.FK__Addresses__UserI__66603565" ManuallyRouted="false" />
+        <AssociationConnector Association="PetPlaceMarketModel.FK__Orders__AddressI__00200768" ManuallyRouted="false" />
+        <AssociationConnector Association="PetPlaceMarketModel.FK__Cart__ProductId__7A672E12" ManuallyRouted="false" />
+        <AssociationConnector Association="PetPlaceMarketModel.FK__Cart__UserId__797309D9" ManuallyRouted="false" />
+        <AssociationConnector Association="PetPlaceMarketModel.FK__Categorie__Paren__693CA210" ManuallyRouted="false" />
+        <AssociationConnector Association="PetPlaceMarketModel.FK__Products__Catego__6FE99F9F" ManuallyRouted="false" />
+        <AssociationConnector Association="PetPlaceMarketModel.FK__Favorites__Produ__0F624AF8" ManuallyRouted="false" />
+        <AssociationConnector Association="PetPlaceMarketModel.FK__Favorites__UserI__0E6E26BF" ManuallyRouted="false" />
+        <AssociationConnector Association="PetPlaceMarketModel.FK__Notificat__UserI__2B0A656D" ManuallyRouted="false" />
+        <AssociationConnector Association="PetPlaceMarketModel.FK__OrderItem__Order__03F0984C" ManuallyRouted="false" />
+        <AssociationConnector Association="PetPlaceMarketModel.FK__OrderItem__Order__09A971A2" ManuallyRouted="false" />
+        <AssociationConnector Association="PetPlaceMarketModel.FK__OrderItem__Produ__04E4BC85" ManuallyRouted="false" />
+        <AssociationConnector Association="PetPlaceMarketModel.FK__OrderItem__Selle__05D8E0BE" ManuallyRouted="false" />
+        <AssociationConnector Association="PetPlaceMarketModel.FK__Reviews__OrderIt__160F4887" ManuallyRouted="false" />
+        <AssociationConnector Association="PetPlaceMarketModel.FK__Orders__UserId__7F2BE32F" ManuallyRouted="false" />
+        <AssociationConnector Association="PetPlaceMarketModel.FK__ProductIm__Produ__73BA3083" ManuallyRouted="false" />
+        <AssociationConnector Association="PetPlaceMarketModel.FK__Products__Seller__6EF57B66" ManuallyRouted="false" />
+        <AssociationConnector Association="PetPlaceMarketModel.FK__Questions__Produ__1F98B2C1" ManuallyRouted="false" />
+        <AssociationConnector Association="PetPlaceMarketModel.FK__Reviews__Product__14270015" ManuallyRouted="false" />
+        <AssociationConnector Association="PetPlaceMarketModel.FK__QuestionA__Quest__25518C17" ManuallyRouted="false" />
+        <AssociationConnector Association="PetPlaceMarketModel.FK__QuestionA__Selle__2645B050" ManuallyRouted="false" />
+        <AssociationConnector Association="PetPlaceMarketModel.FK__Questions__UserI__208CD6FA" ManuallyRouted="false" />
+        <AssociationConnector Association="PetPlaceMarketModel.FK__ReviewAns__Revie__1AD3FDA4" ManuallyRouted="false" />
+        <AssociationConnector Association="PetPlaceMarketModel.FK__ReviewAns__Selle__1BC821DD" ManuallyRouted="false" />
+        <AssociationConnector Association="PetPlaceMarketModel.FK__Reviews__UserId__151B244E" ManuallyRouted="false" />
+        <AssociationConnector Association="PetPlaceMarketModel.FK__Sellers__UserId__628FA481" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

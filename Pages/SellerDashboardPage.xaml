@@ -1,0 +1,414 @@
+﻿<Page x:Class="PetPlace.Pages.SellerDashboardPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:PetPlace.Pages"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      xmlns:con="clr-namespace:PetPlace.Converters"
+      Title="Панель продавца"
+      Background="#F4F6F9"
+      Loaded="Page_Loaded">
+    <Page.Resources>
+        
+        <DropShadowEffect x:Key="CardShadow" ShadowDepth="0" BlurRadius="12" Opacity="0.08" Color="Black"/>
+        <DropShadowEffect x:Key="StatCardShadow" ShadowDepth="0" BlurRadius="10" Opacity="0.1" Color="Black"/>
+
+        <Style TargetType="TabItem">
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#757575"/>
+            <Setter Property="Padding" Value="20,12"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TabItem">
+                        <Border Name="Border" Background="{TemplateBinding Background}" BorderThickness="0,0,0,3" BorderBrush="Transparent" Margin="0,0,2,0">
+                            <ContentPresenter x:Name="ContentSite" ContentSource="Header" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="Border" Property="BorderBrush" Value="#4CAF50"/>
+                                <Setter Property="Foreground" Value="#1B5E20"/>
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Foreground" Value="#4CAF50"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="TextBox">
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="Margin" Value="0,5,0,15"/>
+            <Setter Property="Padding" Value="12,0"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="BorderBrush" Value="#E0E0E0"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Foreground" Value="#2C3E50"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="12">
+                            <ScrollViewer x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsFocused" Value="True">
+                    <Setter Property="BorderBrush" Value="#4CAF50"/>
+                    <Setter Property="BorderThickness" Value="2"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="PrimaryButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="#4CAF50"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Padding" Value="16,8"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="20">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#43A047"/>
+                    <Setter Property="RenderTransform">
+                        <Setter.Value>
+                            <ScaleTransform ScaleX="1.02" ScaleY="1.02"/>
+                        </Setter.Value>
+                    </Setter>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="AddButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="#2196F3"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Padding" Value="14,8"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="18">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#1976D2"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="ActionButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="#4CAF50"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Width" Value="70"/>
+            <Setter Property="Height" Value="30"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="6">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#43A047"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="StatCardStyle" TargetType="Border">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="CornerRadius" Value="20"/>
+            <Setter Property="Padding" Value="20"/>
+            <Setter Property="Width" Value="240"/>
+            <Setter Property="Margin" Value="12"/>
+            <Setter Property="Effect" Value="{StaticResource StatCardShadow}"/>
+        </Style>
+
+        <Style x:Key="InfoCardStyle" TargetType="Border">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="CornerRadius" Value="16"/>
+            <Setter Property="Padding" Value="24"/>
+            <Setter Property="Margin" Value="0,0,0,20"/>
+            <Setter Property="Effect" Value="{StaticResource CardShadow}"/>
+        </Style>
+
+        <Style TargetType="GridViewColumnHeader">
+            <Setter Property="Background" Value="#4CAF50"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Height" Value="42"/>
+            <Setter Property="Padding" Value="10,0"/>
+            <Setter Property="BorderBrush" Value="#388E3C"/>
+            <Setter Property="BorderThickness" Value="0,0,1,0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="GridViewColumnHeader">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                Padding="{TemplateBinding Padding}"
+                                Height="{TemplateBinding Height}">
+                            <ContentPresenter VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="ListViewItem">
+            <Setter Property="Margin" Value="0,0,0,2"/>
+            <Setter Property="Padding" Value="8,10"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#E0E0E0"/>
+            <Setter Property="BorderThickness" Value="0,0,0,1"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#F5F9F5"/>
+                    <Setter Property="BorderBrush" Value="#4CAF50"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Page.Resources>
+
+    <TabControl Background="Transparent" BorderThickness="0" Margin="20">
+        <TabItem Header="🏪 Магазин">
+            <ScrollViewer>
+                <StackPanel Margin="20" MaxWidth="650" HorizontalAlignment="Left">
+                    <TextBlock Text="Информация о магазине" FontSize="24" FontWeight="Bold" Foreground="#1B5E20" Margin="0,0,0,20"/>
+                    <Border Style="{StaticResource InfoCardStyle}">
+                        <StackPanel>
+                            <TextBlock Text="Название магазина" FontWeight="SemiBold" Foreground="#2C3E50"/>
+                            <TextBox x:Name="tbShopName"/>
+
+                            <TextBlock Text="Описание" FontWeight="SemiBold" Foreground="#2C3E50" Margin="0,8,0,0"/>
+                            <TextBox x:Name="tbShopDescription" Height="80" TextWrapping="Wrap" AcceptsReturn="True"/>
+
+                            <TextBlock Text="Контактная информация" FontWeight="SemiBold" Foreground="#2C3E50" Margin="0,8,0,0"/>
+                            <TextBox x:Name="tbContactInfo"/>
+
+                            <TextBlock Text="Логотип магазина" FontWeight="SemiBold" Foreground="#2C3E50" Margin="0,8,0,4"/>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
+                                <Button x:Name="BtnSelectLogo" Content="📁 Выбрать изображение" 
+            Width="200" Height="36" Margin="0,0,12,0"
+            Background="#2196F3" Foreground="White" FontWeight="Bold"
+            Click="BtnSelectLogo_Click"/>
+                                <Button x:Name="BtnClearLogo" Content="✖ Удалить" 
+            Width="100" Height="36"
+            Background="#F44336" Foreground="White" FontWeight="Bold"
+            Click="BtnClearLogo_Click" Visibility="Collapsed"/>
+                            </StackPanel>
+                            <Border x:Name="LogoBorder" Width="120" Height="120" CornerRadius="8" 
+        Background="#F5F5F5" BorderBrush="#E0E0E0" BorderThickness="1"
+        HorizontalAlignment="Left" Margin="0,0,0,16">
+                                <Image x:Name="imgLogo" Stretch="Uniform" Margin="4"/>
+                            </Border>
+                            <TextBlock x:Name="tbLogoFileName" FontSize="11" Foreground="#757575" Margin="0,4,0,0"/>
+
+                            <Button x:Name="BtnSaveShopInfo" Content="Сохранить изменения" Style="{StaticResource PrimaryButtonStyle}" Width="200" HorizontalAlignment="Left" Margin="0,16,0,0" Click="BtnSaveShopInfo_Click"/>
+                            <TextBlock x:Name="tbShopMessage" Margin="0,12,0,0" Foreground="#4CAF50" FontSize="13"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+        </TabItem>
+
+        <TabItem Header="📊 Статистика">
+            <ScrollViewer>
+                <WrapPanel Margin="20" HorizontalAlignment="Center">
+                    <Border Style="{StaticResource StatCardStyle}">
+                        <StackPanel HorizontalAlignment="Center">
+                            <TextBlock Text="📦 Заказов" FontSize="16" Foreground="#757575" TextAlignment="Center"/>
+                            <TextBlock x:Name="tbTotalOrders" FontSize="36" FontWeight="Bold" Foreground="#4CAF50" TextAlignment="Center"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource StatCardStyle}">
+                        <StackPanel HorizontalAlignment="Center">
+                            <TextBlock Text="💰 Выручка" FontSize="16" Foreground="#757575" TextAlignment="Center"/>
+                            <TextBlock x:Name="tbTotalRevenue" FontSize="36" FontWeight="Bold" Foreground="#FF9800" TextAlignment="Center"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource StatCardStyle}">
+                        <StackPanel HorizontalAlignment="Center">
+                            <TextBlock Text="⭐ Рейтинг" FontSize="16" Foreground="#757575" TextAlignment="Center"/>
+                            <TextBlock x:Name="tbAverageRating" FontSize="36" FontWeight="Bold" Foreground="#2196F3" TextAlignment="Center"/>
+                        </StackPanel>
+                    </Border>
+                </WrapPanel>
+            </ScrollViewer>
+        </TabItem>
+
+        <TabItem Header="📦 Товары">
+            <ScrollViewer>
+            <Border Background="White" CornerRadius="16" Padding="20" Margin="20,16,20,20" Effect="{StaticResource CardShadow}">
+                <StackPanel>
+                    <Button x:Name="BtnAddProduct" Content="+ Добавить товар" Style="{StaticResource AddButtonStyle}" Width="160" HorizontalAlignment="Left" Margin="0,0,0,16" Click="BtnAddProduct_Click"/>
+                    <ListView x:Name="lvProducts" SelectionChanged="LvProducts_SelectionChanged" Background="Transparent" BorderBrush="Transparent">
+                        <ListView.View>
+                            <GridView>
+                                <GridViewColumn Header="Название" DisplayMemberBinding="{Binding Name}" Width="220"/>
+                                <GridViewColumn Header="Цена" Width="100">
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                                <TextBlock Text="{Binding Price, StringFormat={}{0:F2} ₽}" Foreground="#4CAF50" FontWeight="Bold"/>
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+                                <GridViewColumn Header="Остаток" DisplayMemberBinding="{Binding Quantity}" Width="80"/>
+                                    <GridViewColumn Header="Категория" DisplayMemberBinding="{Binding CategoryName}" Width="150"/>
+                                <GridViewColumn Header="Активен" Width="80">
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <CheckBox IsChecked="{Binding IsActive}" IsEnabled="False"/>
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+                                <GridViewColumn Header="Действия" Width="Auto">
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <StackPanel Orientation="Horizontal">
+                                                <Button Content="✎" Click="EditProduct_Click" Tag="{Binding Id}" Width="36" Height="32" Margin="2" Background="#4CAF50" Foreground="White" BorderThickness="0" Cursor="Hand"/>
+                                                <Button Content="{Binding IsActive, Converter={StaticResource ActiveToButtonText}}" 
+                                                        Click="ToggleProductActive_Click" Tag="{Binding Id}" Width="Auto" Height="32" Margin="2"
+                                                        Background="{Binding IsActive, Converter={StaticResource ActiveToButtonColor}}" Foreground="White" BorderThickness="0" Cursor="Hand"/>
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+                            </GridView>
+                        </ListView.View>
+                    </ListView>
+                </StackPanel>
+            </Border>
+            </ScrollViewer>
+        </TabItem>
+
+        <TabItem Header="📋 Заказы">
+            <Border Background="White" CornerRadius="16" Padding="20" Margin="20,16,20,20" Effect="{StaticResource CardShadow}">
+                <ListView x:Name="lvSellerOrders" SelectionChanged="LvSellerOrders_SelectionChanged" Background="Transparent" BorderBrush="Transparent">
+                    <ListView.View>
+                        <GridView>
+                            <GridViewColumn Header="№ заказа" DisplayMemberBinding="{Binding OrderId}" Width="80"/>
+                            <GridViewColumn Header="Товар" DisplayMemberBinding="{Binding ProductName}" Width="220"/>
+                            <GridViewColumn Header="Кол-во" DisplayMemberBinding="{Binding Quantity}" Width="80"/>
+                            <GridViewColumn Header="Цена" Width="100">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding PriceAtPurchase, StringFormat={}{0:f2} ₽}" Foreground="#4CAF50" FontWeight="Bold"/>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                            <GridViewColumn Header="Статус" Width="120">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Border CornerRadius="12" Padding="8,4" Background="{Binding StatusColor}">
+                                            <TextBlock Text="{Binding Status}" Foreground="White" TextAlignment="Center" FontSize="12"/>
+                                        </Border>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                            <GridViewColumn Header="Действия" Width="Auto">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal">
+                                            <Button Content="Детали" Click="ViewOrderDetails_Click" Tag="{Binding Id}" Style="{StaticResource ActionButtonStyle}" Margin="2"/>
+                                            <Button Content="Изменить статус" Click="ChangeOrderStatus_Click" Tag="{Binding Id}" Width="Auto" Height="30" Margin="2" Background="#FF9800" Foreground="White" FontWeight="Bold" BorderThickness="0" Cursor="Hand"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                        </GridView>
+                    </ListView.View>
+                </ListView>
+            </Border>
+        </TabItem>
+
+        <TabItem Header="❓ Вопросы">
+            <Border Background="White" CornerRadius="16" Padding="20" Margin="20,16,20,20" Effect="{StaticResource CardShadow}">
+                <ListView x:Name="lvUnansweredQuestions" Background="Transparent" BorderBrush="Transparent">
+                    <ListView.View>
+                        <GridView>
+                            <GridViewColumn Header="Товар" DisplayMemberBinding="{Binding ProductName}" Width="220"/>
+                            <GridViewColumn Header="Вопрос" DisplayMemberBinding="{Binding QuestionText}" Width="320"/>
+                            <GridViewColumn Header="Покупатель" DisplayMemberBinding="{Binding BuyerName}" Width="150"/>
+                            <GridViewColumn Header="Дата" DisplayMemberBinding="{Binding CreatedAt, StringFormat=dd.MM.yyyy}" Width="100"/>
+                            <GridViewColumn Header="Действия" Width="100">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Button Content="Ответить" Click="AnswerQuestion_Click" Tag="{Binding Id}" Width="80" Height="30" Background="#2196F3" Foreground="White" FontWeight="Bold" BorderThickness="0" Cursor="Hand"/>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                        </GridView>
+                    </ListView.View>
+                </ListView>
+            </Border>
+        </TabItem>
+
+        <TabItem Header="💬 Отзывы">
+            <Border Background="White" CornerRadius="16" Padding="20" Margin="20,16,20,20" Effect="{StaticResource CardShadow}">
+                <ListView x:Name="lvUnansweredReviews" Background="Transparent" BorderBrush="Transparent">
+                    <ListView.View>
+                        <GridView>
+                            <GridViewColumn Header="Товар" DisplayMemberBinding="{Binding ProductName}" Width="220"/>
+                            <GridViewColumn Header="Оценка" Width="70">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="{Binding Rating}" FontWeight="Bold" Foreground="#FF9800"/>
+                                            <TextBlock Text=" ★" Foreground="#FF9800" FontSize="12"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                            <GridViewColumn Header="Комментарий" DisplayMemberBinding="{Binding Comment}" Width="300"/>
+                            <GridViewColumn Header="Покупатель" DisplayMemberBinding="{Binding BuyerName}" Width="140"/>
+                            <GridViewColumn Header="Дата" DisplayMemberBinding="{Binding CreatedAt, StringFormat=dd.MM.yyyy}" Width="90"/>
+                            <GridViewColumn Header="Действия" Width="90">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Button Content="Ответить" Click="AnswerReview_Click" Tag="{Binding Id}" Width="80" Height="30" Background="#2196F3" Foreground="White" FontWeight="Bold" BorderThickness="0" Cursor="Hand"/>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                        </GridView>
+                    </ListView.View>
+                </ListView>
+            </Border>
+        </TabItem>
+    </TabControl>
+</Page>

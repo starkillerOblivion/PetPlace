@@ -1,0 +1,154 @@
+﻿<Window x:Class="PetPlace.Windows.OrderDetailsSellerWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:PetPlace.Windows"
+        mc:Ignorable="d"
+        Title="Детали заказа"
+        Height="600" Width="780"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="CanResize"
+        Background="#F4F6F9">
+    <Window.Resources>
+        <DropShadowEffect x:Key="CardShadow" ShadowDepth="0" BlurRadius="16" Opacity="0.08" Color="Black"/>
+        <DropShadowEffect x:Key="InfoCardShadow" ShadowDepth="0" BlurRadius="10" Opacity="0.06" Color="Black"/>
+
+        <Style x:Key="InfoCardStyle" TargetType="Border">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="CornerRadius" Value="16"/>
+            <Setter Property="Padding" Value="16"/>
+            <Setter Property="Margin" Value="0,0,0,20"/>
+            <Setter Property="Effect" Value="{StaticResource InfoCardShadow}"/>
+        </Style>
+
+        <Style x:Key="SectionTitleStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="#1B5E20"/>
+            <Setter Property="Margin" Value="0,0,0,12"/>
+        </Style>
+
+        <Style TargetType="GridViewColumnHeader">
+            <Setter Property="Background" Value="#4CAF50"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="Padding" Value="10,0"/>
+            <Setter Property="BorderBrush" Value="#388E3C"/>
+            <Setter Property="BorderThickness" Value="0,0,1,0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="GridViewColumnHeader">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                Padding="{TemplateBinding Padding}"
+                                Height="{TemplateBinding Height}">
+                            <ContentPresenter VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="ListViewItem">
+            <Setter Property="Margin" Value="0,0,0,2"/>
+            <Setter Property="Padding" Value="8,8"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#E0E0E0"/>
+            <Setter Property="BorderThickness" Value="0,0,0,1"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#F5F9F5"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="24">
+            <Border Background="White" CornerRadius="20" Padding="20" Margin="0,0,0,24" Effect="{StaticResource CardShadow}">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                        <TextBlock Text="📋" FontSize="28" Margin="0,0,10,0"/>
+                        <TextBlock x:Name="tbOrderHeader" FontSize="20" FontWeight="Bold" Foreground="#1B5E20"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource InfoCardStyle}">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                        <TextBlock Text="👤" FontSize="18" Margin="0,0,8,0"/>
+                        <TextBlock Text="Информация о заказе" FontSize="16" FontWeight="Bold" Foreground="#1B5E20"/>
+                    </StackPanel>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Grid.Row="0" Grid.Column="0" Text="Покупатель:" FontWeight="SemiBold" Foreground="#2C3E50" Width="110"/>
+                        <TextBlock Grid.Row="0" Grid.Column="1" x:Name="tbBuyer" Foreground="#424242"/>
+
+                        <TextBlock Grid.Row="1" Grid.Column="0" Text="Адрес доставки:" FontWeight="SemiBold" Foreground="#2C3E50" Margin="0,12,0,0"/>
+                        <TextBlock Grid.Row="1" Grid.Column="1" x:Name="tbAddress" Foreground="#424242" TextWrapping="Wrap" Margin="0,12,0,0"/>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <TextBlock Text="📦 Товары в заказе" Style="{StaticResource SectionTitleStyle}"/>
+            <Border Background="White" CornerRadius="16" Padding="0" Margin="0,0,0,20" Effect="{StaticResource CardShadow}">
+                <ListView x:Name="lvOrderItems" 
+                          Background="Transparent" 
+                          BorderBrush="Transparent"
+                          Height="160"
+                          ScrollViewer.VerticalScrollBarVisibility="Auto">
+                    <ListView.View>
+                        <GridView>
+                            <GridViewColumn Header="Товар" DisplayMemberBinding="{Binding ProductName}" Width="340"/>
+                            <GridViewColumn Header="Кол-во" DisplayMemberBinding="{Binding Quantity}" Width="100"/>
+                            <GridViewColumn Header="Цена" Width="140">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding Price, StringFormat={}{0:f2} ₽}" Foreground="#4CAF50" FontWeight="Bold"/>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                        </GridView>
+                    </ListView.View>
+                </ListView>
+            </Border>
+
+            <TextBlock Text="📜 История изменения статусов" Style="{StaticResource SectionTitleStyle}"/>
+            <Border Background="White" CornerRadius="16" Padding="0" Margin="0,0,0,20" Effect="{StaticResource CardShadow}">
+                <ListView x:Name="lvStatusLog" 
+                          Background="Transparent" 
+                          BorderBrush="Transparent"
+                          Height="150"
+                          ScrollViewer.VerticalScrollBarVisibility="Auto">
+                    <ListView.View>
+                        <GridView>
+                            <GridViewColumn Header="Статус" Width="160">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Border CornerRadius="12" Padding="8,4" Background="{Binding StatusColor}">
+                                            <TextBlock Text="{Binding Status}" Foreground="Black" TextAlignment="Center" FontSize="12"/>
+                                        </Border>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                            <GridViewColumn Header="Дата и время" DisplayMemberBinding="{Binding ChangedAt, StringFormat=dd.MM.yyyy HH:mm}" Width="200"/>
+                        </GridView>
+                    </ListView.View>
+                </ListView>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</Window>

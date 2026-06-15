@@ -1,0 +1,134 @@
+﻿<Window x:Class="PetPlace.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:PetPlace"
+        mc:Ignorable="d"
+        Title="ЗооМаркет – Магазин зоотоваров"
+        Height="700" Width="1200"
+        WindowStartupLocation="CenterScreen"
+        Background="#F4F6F9">
+    <Window.Resources>
+        <Style x:Key="MenuButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#2C3E50"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Padding" Value="12,6"/>
+            <Setter Property="Margin" Value="4,0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                CornerRadius="20"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#E8F5E9"/>
+                    <Setter Property="Foreground" Value="#2E7D32"/>
+                </Trigger>
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter Property="Opacity" Value="0.5"/>
+                    <Setter Property="Cursor" Value="Arrow"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="AccentButtonStyle" TargetType="Button" BasedOn="{StaticResource MenuButtonStyle}">
+            <Setter Property="Background" Value="#FF9800"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#F57C00"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <DropShadowEffect x:Key="HeaderShadow" ShadowDepth="0" BlurRadius="10" Opacity="0.1" Color="Black"/>
+    </Window.Resources>
+
+    <DockPanel>
+        <Border DockPanel.Dock="Top" 
+                Background="White" 
+                BorderBrush="#E0E0E0" 
+                BorderThickness="0,0,0,1"
+                Effect="{StaticResource HeaderShadow}">
+            <Grid Height="70" Margin="20,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="🐾" FontSize="28" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                    <TextBlock Text="ЗооМаркет" 
+                               FontSize="24" 
+                               FontWeight="Bold" 
+                               Foreground="#4CAF50" 
+                               VerticalAlignment="Center"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" 
+                            Orientation="Horizontal" 
+                            HorizontalAlignment="Right" 
+                            VerticalAlignment="Center">
+                    <Button Content="🏠 Главная" 
+                            Style="{StaticResource MenuButtonStyle}"
+                            Click="MenuMain_Click" Name="MenuMain"/>
+                    <Button Content="📦 Каталог" Name="MenuCatalog"
+                            Style="{StaticResource MenuButtonStyle}"
+                            Click="MenuCatalog_Click"/>
+                    <Button Content="🔄 Сравнение" 
+                            Style="{StaticResource MenuButtonStyle}"
+                            Click="MenuCompare_Click" x:Name="menuCompare"/>
+
+                    <Rectangle Width="1" Height="30" Fill="#E0E0E0" Margin="8,0"/>
+
+                    <Button x:Name="menuCart" 
+                            Content="🛒 Корзина" 
+                            Style="{StaticResource MenuButtonStyle}"
+                            Click="MenuCart_Click"
+                            Visibility="Collapsed"/>
+                    <Button x:Name="menuFavorites" 
+                            Content="❤️ Избранное" 
+                            Style="{StaticResource MenuButtonStyle}"
+                            Click="MenuFavorites_Click"
+                            Visibility="Collapsed"/>
+                    <Button x:Name="menuProfile" 
+                            Content="👤 Профиль" 
+                            Style="{StaticResource MenuButtonStyle}"
+                            Click="MenuProfile_Click"
+                            Visibility="Collapsed"/>
+                    <Button x:Name="menuSellerDashboard" 
+                            Content="📊 Панель продавца" 
+                            Style="{StaticResource AccentButtonStyle}"
+                            Click="MenuSellerDashboard_Click"
+                            Visibility="Collapsed"/>
+                    <Button Content="ℹ️ О нас" Name="MenuAbout"
+                            Style="{StaticResource MenuButtonStyle}"
+                            Click="MenuAbout_Click"/>
+                    <Button x:Name="menuLogin" 
+                            Content="🔑 Вход" 
+                            Style="{StaticResource AccentButtonStyle}"
+                            Click="MenuLogin_Click"
+                            Visibility="Collapsed"/>
+                    <Button x:Name="menuLogout" 
+                            Content="🚪 Выйти" 
+                            Style="{StaticResource MenuButtonStyle}"
+                            Click="MenuLogout_Click"
+                            Visibility="Collapsed"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <Frame x:Name="MainFrame" NavigationUIVisibility="Hidden"/>
+    </DockPanel>
+</Window>
